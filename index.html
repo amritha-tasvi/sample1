@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SampleSite</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #f8f9fa;
+}
+
+nav {
+    background: #2c3e50;
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+}
+
+nav .logo span {
+    color: #3498db;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #3498db;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    color: #fff;
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: #fff;
+    color: #2c3e50;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: #3498db;
+    color: #fff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-bottom: 0.75rem;
+    color: #2c3e50;
+}
+
+.card p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.page-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    color: #fff;
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.page-header h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.content-section {
+    padding: 3rem 0;
+}
+
+.content-section:nth-child(even) {
+    background: #fff;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.placeholder-img {
+    background: #e9ecef;
+    border-radius: 8px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #adb5bd;
+    font-size: 1.2rem;
+}
+
+footer {
+    background: #2c3e50;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+footer p {
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+}
+
+table th, table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+}
+
+table th {
+    background: #2c3e50;
+    color: #fff;
+}
+
+table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.alert {
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alert-info {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.alert-warning {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+.accordion {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+}
+
+.accordion-header {
+    padding: 1rem;
+    background: #f8f9fa;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.accordion-header:hover {
+    background: #e9ecef;
+}
+
+.accordion-body {
+    padding: 1rem;
+    display: none;
+}
+
+.accordion-body.active {
+    display: block;
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    background: #e9ecef;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin: 0.2rem;
+}
+
+.tag-blue {
+    background: #3498db;
+    color: #fff;
+}
+
+.tag-green {
+    background: #28a745;
+    color: #fff;
+}
+
+.tag-orange {
+    background: #fd7e14;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #2c3e50;
+        padding: 1rem 0;
+    }
+    nav ul.show {
+        display: flex;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .two-col {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+}
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="#home" class="logo">Sample<span>Site</span></a>
+    <button class="menu-toggle">&#9776;</button>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#careers">Careers</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#terms">Terms</a></li>
+        <li><a href="#sitemap">Sitemap</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Welcome to SampleSite</h1>
+    <p>We build digital experiences that matter. Modern, responsive, and built for performance.</p>
+    <a href="#services" class="btn">Our Services</a>
+    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+</section>
+
+<div class="container">
+    <h2 class="section-title">What We Offer</h2>
+    <div class="card-grid">
+        <div class="card"><h3>Web Development</h3><p>Custom websites and web applications built with the latest technologies.</p></div>
+        <div class="card"><h3>Mobile Apps</h3><p>Native and cross-platform mobile applications for iOS and Android.</p></div>
+        <div class="card"><h3>UI/UX Design</h3><p>User-centered design that delights and converts.</p></div>
+        <div class="card"><h3>Cloud Solutions</h3><p>Scalable cloud infrastructure and DevOps consulting.</p></div>
+        <div class="card"><h3>SEO Optimization</h3><p>Improve your search rankings and drive organic traffic.</p></div>
+        <div class="card"><h3>Consulting</h3><p>Expert advice to guide your digital strategy.</p></div>
+    </div>
+</div>
+
+<div class="content-section" style="background:#fff;">
+    <div class="container two-col">
+        <div>
+            <h2>Why Choose Us?</h2>
+            <p>With over a decade of experience, we have helped hundreds of businesses establish a strong online presence. Our team is passionate about delivering quality, on time and on budget.</p>
+            <p>We believe in transparent communication, agile development, and long-term partnerships.</p>
+            <a href="#about" class="btn btn-primary">Learn More</a>
+        </div>
+        <div class="placeholder-img">Team Image</div>
+    </div>
+</div>
+
+<section id="about" class="page-header">
+    <h1>About Us</h1>
+    <p>Learn about our story, mission, and the team behind SampleSite.</p>
+</section>
+
+<div class="container">
+    <div class="two-col">
+        <div class="placeholder-img">Company Image</div>
+        <div>
+            <h2>Our Story</h2>
+            <p>SampleSite was founded in 2015 with a simple mission: make the web a better place, one project at a time. What started as a two-person team has grown into a full-service digital agency serving clients worldwide.</p>
+            <p>We have completed over 200 projects across a diverse range of industries, from startups to Fortune 500 companies.</p>
+        </div>
+    </div>
+</div>
+
+<div class="content-section" style="background:#fff;">
+    <div class="container">
+        <h2 class="section-title">Our Mission</h2>
+        <p style="text-align:center;max-width:700px;margin:0 auto;">To empower businesses with beautiful, functional, and accessible digital products that drive real results. We measure our success by the success of our clients.</p>
+    </div>
+</div>
+
+<div class="content-section">
+    <div class="container">
+        <h2 class="section-title">Our Values</h2>
+        <div class="card-grid">
+            <div class="card"><h3>Integrity</h3><p>We do what we say and say what we do.</p></div>
+            <div class="card"><h3>Innovation</h3><p>We stay ahead of the curve with emerging technologies.</p></div>
+            <div class="card"><h3>Collaboration</h3><p>Great results come from great teamwork.</p></div>
+            <div class="card"><h3>Excellence</h3><p>We never settle for anything less than our best.</p></div>
+        </div>
+    </div>
+</div>
+
+<section id="services" class="page-header">
+    <h1>Our Services</h1>
+    <p>Comprehensive digital services tailored to your needs.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card"><h3>Web Development</h3><p>From simple landing pages to complex web applications, we use modern frameworks to deliver high-quality, performant websites.</p><span class="tag tag-blue">Popular</span></div>
+        <div class="card"><h3>Mobile App Development</h3><p>Native iOS, Android, and cross-platform apps built with Flutter and React Native.</p></div>
+        <div class="card"><h3>UI/UX Design</h3><p>Research-driven design that creates intuitive, engaging user experiences.</p><span class="tag tag-green">New</span></div>
+        <div class="card"><h3>Cloud & DevOps</h3><p>AWS, Azure, and GCP infrastructure setup, CI/CD pipelines, and monitoring.</p></div>
+        <div class="card"><h3>SEO & Digital Marketing</h3><p>On-page and off-page SEO, content strategy, and paid advertising campaigns.</p></div>
+        <div class="card"><h3>IT Consulting</h3><p>Technology audits, architecture reviews, and strategic roadmaps.</p><span class="tag tag-orange">Trending</span></div>
+        <div class="card"><h3>E-Commerce Solutions</h3><p>Custom online stores, payment integration, and inventory management systems.</p></div>
+        <div class="card"><h3>Cybersecurity</h3><p>Vulnerability assessments, penetration testing, and security compliance.</p></div>
+        <div class="card"><h3>Data Analytics</h3><p>Business intelligence dashboards, data pipelines, and reporting systems.</p></div>
+    </div>
+</div>
+
+<div class="content-section" style="background:#fff;text-align:center;">
+    <h2>Ready to get started?</h2>
+    <p>Contact us for a free consultation.</p>
+    <a href="#contact" class="btn btn-primary">Contact Us</a>
+</div>
+
+<section id="portfolio" class="page-header">
+    <h1>Our Portfolio</h1>
+    <p>Some of our recent projects and case studies.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card"><div class="placeholder-img" style="height:180px;">Project Alpha</div><h3>Project Alpha</h3><p>A full-stack e-commerce platform with real-time inventory management.</p><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span></div>
+        <div class="card"><div class="placeholder-img" style="height:180px;">Project Beta</div><h3>Project Beta</h3><p>Mobile fitness tracking app with social features and AI coaching.</p><span class="tag">Flutter</span><span class="tag">Firebase</span></div>
+        <div class="card"><div class="placeholder-img" style="height:180px;">Project Gamma</div><h3>Project Gamma</h3><p>Enterprise dashboard for real-time analytics and reporting.</p><span class="tag">Vue.js</span><span class="tag">Python</span><span class="tag">AWS</span></div>
+        <div class="card"><div class="placeholder-img" style="height:180px;">Project Delta</div><h3>Project Delta</h3><p>Restaurant reservation system with online ordering and payment.</p><span class="tag">Angular</span><span class="tag">Stripe</span></div>
+        <div class="card"><div class="placeholder-img" style="height:180px;">Project Epsilon</div><h3>Project Epsilon</h3><p>Educational platform with live streaming and interactive quizzes.</p><span class="tag">Next.js</span><span class="tag">WebRTC</span></div>
+        <div class="card"><div class="placeholder-img" style="height:180px;">Project Zeta</div><h3>Project Zeta</h3><p>Real estate marketplace with virtual tour integration.</p><span class="tag">React</span><span class="tag">GraphQL</span><span class="tag">PostgreSQL</span></div>
+    </div>
+</div>
+
+<section id="blog" class="page-header">
+    <h1>Our Blog</h1>
+    <p>Insights, tutorials, and industry news.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card"><div class="placeholder-img" style="height:160px;">Blog Image</div><h3>Getting Started with Web Performance</h3><p>Learn the fundamentals of web performance optimization.</p><p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">May 15, 2026 &middot; 5 min read</p><span class="tag tag-blue">Performance</span><span class="tag">Web</span></div>
+        <div class="card"><div class="placeholder-img" style="height:160px;">Blog Image</div><h3>The Future of AI in Web Development</h3><p>How AI is reshaping the way we build and interact with websites.</p><p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">May 10, 2026 &middot; 7 min read</p><span class="tag tag-green">AI</span><span class="tag">Trends</span></div>
+        <div class="card"><div class="placeholder-img" style="height:160px;">Blog Image</div><h3>Responsive Design Best Practices</h3><p>A guide to building websites that look great on every device.</p><p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">May 5, 2026 &middot; 6 min read</p><span class="tag tag-orange">Design</span><span class="tag">CSS</span></div>
+        <div class="card"><div class="placeholder-img" style="height:160px;">Blog Image</div><h3>Understanding Cloud Architecture</h3><p>Key concepts for designing scalable cloud-native applications.</p><p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">April 28, 2026 &middot; 8 min read</p><span class="tag">Cloud</span><span class="tag">DevOps</span></div>
+        <div class="card"><div class="placeholder-img" style="height:160px;">Blog Image</div><h3>Cybersecurity Essentials for Small Business</h3><p>Practical steps to protect your business from common threats.</p><p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">April 20, 2026 &middot; 4 min read</p><span class="tag">Security</span></div>
+        <div class="card"><div class="placeholder-img" style="height:160px;">Blog Image</div><h3>A Guide to Modern JavaScript Frameworks</h3><p>Comparing React, Vue, Angular, and Svelte.</p><p style="color:#999;font-size:0.85rem;margin-top:0.5rem;">April 12, 2026 &middot; 10 min read</p><span class="tag tag-blue">JavaScript</span><span class="tag">Frameworks</span></div>
+    </div>
+</div>
+
+<section id="contact" class="page-header">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you. Get in touch today.</p>
+</section>
+
+<div class="container">
+    <div class="two-col">
+        <div>
+            <h2>Send Us a Message</h2>
+            <form>
+                <div class="form-group"><label for="name">Name</label><input type="text" id="name" placeholder="Your name"></div>
+                <div class="form-group"><label for="email">Email</label><input type="email" id="email" placeholder="your@email.com"></div>
+                <div class="form-group"><label for="subject">Subject</label><select id="subject"><option>General Inquiry</option><option>Project Proposal</option><option>Support</option><option>Careers</option></select></div>
+                <div class="form-group"><label for="message">Message</label><textarea id="message" rows="5" placeholder="Tell us about your project..."></textarea></div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+        </div>
+        <div>
+            <h2>Contact Information</h2>
+            <p><strong>Address:</strong><br>123 Main Street, Suite 400<br>San Francisco, CA 94102</p>
+            <p><strong>Phone:</strong><br>(555) 123-4567</p>
+            <p><strong>Email:</strong><br>hello@samplesite.com</p>
+            <p><strong>Hours:</strong><br>Mon-Fri: 9:00 AM - 6:00 PM</p>
+            <div class="placeholder-img" style="height:200px;">Map Placeholder</div>
+        </div>
+    </div>
+</div>
+
+<section id="faq" class="page-header">
+    <h1>Frequently Asked Questions</h1>
+    <p>Find answers to common questions about our services.</p>
+</section>
+
+<div class="container">
+    <div class="accordion">
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">What services do you offer?</div><div class="accordion-body">We offer web development, mobile app development, UI/UX design, cloud solutions, SEO, and IT consulting.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">How much does a typical project cost?</div><div class="accordion-body">Project costs vary depending on scope and complexity. We provide free estimates and detailed proposals.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">How long does it take to build a website?</div><div class="accordion-body">A standard website typically takes 4-8 weeks. More complex applications can take 3-6 months.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Do you offer ongoing maintenance?</div><div class="accordion-body">Yes, we offer maintenance packages to keep your site secure, up-to-date, and performing at its best.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">What technologies do you use?</div><div class="accordion-body">We work with React, Angular, Vue, Node.js, Python, Flutter, AWS, Azure, and more.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">Do you work with startups?</div><div class="accordion-body">Absolutely! We love working with startups and offer flexible engagement models.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">What is your revision policy?</div><div class="accordion-body">We include two rounds of revisions in every project. Additional revisions can be arranged.</div></div>
+        <div class="accordion-item"><div class="accordion-header" onclick="this.nextElementSibling.classList.toggle('active')">How do I get started?</div><div class="accordion-body">Simply contact us with a brief description of your project. We will schedule a free consultation.</div></div>
+    </div>
+</div>
+
+<section id="pricing" class="page-header">
+    <h1>Pricing Plans</h1>
+    <p>Flexible options to fit your budget and needs.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card" style="text-align:center;"><h3>Starter</h3><p style="font-size:2.5rem;font-weight:700;color:#2c3e50;">$999</p><p style="color:#999;">one-time</p><ul style="list-style:none;margin:1rem 0;text-align:left;"><li>&#10003; 5-page website</li><li>&#10003; Responsive design</li><li>&#10003; Contact form</li><li>&#10003; Basic SEO</li><li>&#10003; 1 month support</li></ul><a href="#contact" class="btn btn-primary">Get Started</a></div>
+        <div class="card" style="text-align:center;border:2px solid #3498db;"><h3>Professional</h3><p style="font-size:2.5rem;font-weight:700;color:#2c3e50;">$2,999</p><p style="color:#999;">one-time</p><ul style="list-style:none;margin:1rem 0;text-align:left;"><li>&#10003; 15-page website</li><li>&#10003; Custom design</li><li>&#10003; CMS integration</li><li>&#10003; Advanced SEO</li><li>&#10003; 3 months support</li><li>&#10003; Social media integration</li></ul><a href="#contact" class="btn btn-primary">Get Started</a></div>
+        <div class="card" style="text-align:center;"><h3>Enterprise</h3><p style="font-size:2.5rem;font-weight:700;color:#2c3e50;">$9,999+</p><p style="color:#999;">custom pricing</p><ul style="list-style:none;margin:1rem 0;text-align:left;"><li>&#10003; Unlimited pages</li><li>&#10003; Custom web application</li><li>&#10003; API development</li><li>&#10003; Cloud infrastructure</li><li>&#10003; 12 months support</li><li>&#10003; Dedicated team</li></ul><a href="#contact" class="btn btn-primary">Contact Us</a></div>
+    </div>
+</div>
+
+<div class="content-section" style="background:#fff;">
+    <div class="container">
+        <h2 class="section-title">Add-on Services</h2>
+        <table>
+            <thead><tr><th>Service</th><th>Price</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>Additional Page</td><td>$150</td><td>Per extra page beyond plan limit</td></tr>
+                <tr><td>E-commerce Integration</td><td>$1,500</td><td>Online store with payment gateway</td></tr>
+                <tr><td>Blog Setup</td><td>$500</td><td>Blog with CMS and categories</td></tr>
+                <tr><td>Monthly Maintenance</td><td>$200/mo</td><td>Updates, backups, and monitoring</td></tr>
+                <tr><td>Content Writing</td><td>$50/page</td><td>Professional copywriting per page</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<section id="team" class="page-header">
+    <h1>Meet Our Team</h1>
+    <p>The talented people behind SampleSite.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card" style="text-align:center;"><div class="placeholder-img" style="height:150px;width:150px;border-radius:50%;margin:0 auto 1rem;">Photo</div><h3>Jane Doe</h3><p style="color:#3498db;font-weight:600;">CEO &amp; Founder</p><p>Visionary leader with 15+ years in tech.</p></div>
+        <div class="card" style="text-align:center;"><div class="placeholder-img" style="height:150px;width:150px;border-radius:50%;margin:0 auto 1rem;">Photo</div><h3>John Smith</h3><p style="color:#3498db;font-weight:600;">CTO</p><p>Full-stack engineer and cloud architect.</p></div>
+        <div class="card" style="text-align:center;"><div class="placeholder-img" style="height:150px;width:150px;border-radius:50%;margin:0 auto 1rem;">Photo</div><h3>Emily Johnson</h3><p style="color:#3498db;font-weight:600;">Design Director</p><p>Award-winning UI/UX designer.</p></div>
+        <div class="card" style="text-align:center;"><div class="placeholder-img" style="height:150px;width:150px;border-radius:50%;margin:0 auto 1rem;">Photo</div><h3>Michael Brown</h3><p style="color:#3498db;font-weight:600;">Lead Developer</p><p>Specializes in React, Node.js, and DevOps.</p></div>
+        <div class="card" style="text-align:center;"><div class="placeholder-img" style="height:150px;width:150px;border-radius:50%;margin:0 auto 1rem;">Photo</div><h3>Sarah Wilson</h3><p style="color:#3498db;font-weight:600;">Marketing Lead</p><p>SEO and digital marketing strategist.</p></div>
+        <div class="card" style="text-align:center;"><div class="placeholder-img" style="height:150px;width:150px;border-radius:50%;margin:0 auto 1rem;">Photo</div><h3>David Lee</h3><p style="color:#3498db;font-weight:600;">Project Manager</p><p>Keeps every project on time and on budget.</p></div>
+    </div>
+</div>
+
+<section id="testimonials" class="page-header">
+    <h1>What Our Clients Say</h1>
+    <p>Hear from the businesses we have helped.</p>
+</section>
+
+<div class="container">
+    <div class="alert alert-info">We have collected over 100+ reviews. Here are some highlights.</div>
+    <div class="card-grid">
+        <div class="card"><p style="font-size:1.2rem;color:#2c3e50;">&#8220;SampleSite transformed our online presence. Traffic increased by 300%.&#8221;</p><p style="margin-top:1rem;"><strong>Robert Chen</strong><br><span style="color:#999;font-size:0.85rem;">CEO, TechStart Inc.</span></p></div>
+        <div class="card"><p style="font-size:1.2rem;color:#2c3e50;">&#8220;Professional, responsive, and delivered beyond expectations.&#8221;</p><p style="margin-top:1rem;"><strong>Lisa Martinez</strong><br><span style="color:#999;font-size:0.85rem;">Founder, GreenLeaf Co.</span></p></div>
+        <div class="card"><p style="font-size:1.2rem;color:#2c3e50;">&#8220;They turned our vague ideas into a beautiful, functional product.&#8221;</p><p style="margin-top:1rem;"><strong>James Taylor</strong><br><span style="color:#999;font-size:0.85rem;">Director, MediCare Group</span></p></div>
+        <div class="card"><p style="font-size:1.2rem;color:#2c3e50;">&#8220;Their SEO service doubled our organic leads within two months.&#8221;</p><p style="margin-top:1rem;"><strong>Amanda Park</strong><br><span style="color:#999;font-size:0.85rem;">Marketing Head, ShopDirect</span></p></div>
+        <div class="card"><p style="font-size:1.2rem;color:#2c3e50;">&#8220;The mobile app was flawless. On time, on budget.&#8221;</p><p style="margin-top:1rem;"><strong>Kevin O'Neil</strong><br><span style="color:#999;font-size:0.85rem;">CTO, FinCore Solutions</span></p></div>
+        <div class="card"><p style="font-size:1.2rem;color:#2c3e50;">&#8220;From concept to launch, a true partner in every sense.&#8221;</p><p style="margin-top:1rem;"><strong>Rachel Kim</strong><br><span style="color:#999;font-size:0.85rem;">Owner, Bloom Studio</span></p></div>
+    </div>
+</div>
+
+<section id="gallery" class="page-header">
+    <h1>Gallery</h1>
+    <p>A visual showcase of our work and events.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 1</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 2</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 3</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 4</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 5</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 6</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 7</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 8</div></div>
+        <div class="card"><div class="placeholder-img" style="height:200px;">Image 9</div></div>
+    </div>
+</div>
+
+<section id="careers" class="page-header">
+    <h1>Join Our Team</h1>
+    <p>Help us build the future of the web.</p>
+</section>
+
+<div class="container">
+    <div class="alert alert-warning">We are currently hiring! Check out our open positions below.</div>
+    <h2 class="section-title">Open Positions</h2>
+    <div class="card-grid">
+        <div class="card"><h3>Senior Frontend Developer</h3><p><strong>Location:</strong> Remote / San Francisco</p><p><strong>Type:</strong> Full-time</p><p>Experienced frontend developer with deep knowledge of React, TypeScript, and modern CSS.</p><span class="tag tag-blue">React</span><span class="tag tag-blue">TypeScript</span><span class="tag">Remote</span></div>
+        <div class="card"><h3>Backend Engineer</h3><p><strong>Location:</strong> San Francisco, CA</p><p><strong>Type:</strong> Full-time</p><p>Build scalable APIs and microservices using Node.js and Python.</p><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">AWS</span></div>
+        <div class="card"><h3>UI/UX Designer</h3><p><strong>Location:</strong> Remote</p><p><strong>Type:</strong> Contract</p><p>Creative designer with a strong portfolio in web and mobile app design.</p><span class="tag tag-green">Figma</span><span class="tag">Design</span><span class="tag tag-orange">Contract</span></div>
+        <div class="card"><h3>DevOps Engineer</h3><p><strong>Location:</strong> San Francisco, CA</p><p><strong>Type:</strong> Full-time</p><p>Manage and improve our cloud infrastructure and CI/CD pipelines.</p><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span></div>
+        <div class="card"><h3>Digital Marketing Specialist</h3><p><strong>Location:</strong> Remote</p><p><strong>Type:</strong> Full-time</p><p>Drive our SEO, content marketing, and paid advertising efforts.</p><span class="tag">SEO</span><span class="tag">Content</span><span class="tag">Analytics</span></div>
+        <div class="card"><h3>Project Manager</h3><p><strong>Location:</strong> San Francisco, CA</p><p><strong>Type:</strong> Full-time</p><p>Lead client projects from discovery through delivery.</p><span class="tag">Agile</span><span class="tag">Jira</span><span class="tag">Leadership</span></div>
+    </div>
+</div>
+
+<section id="privacy" class="page-header">
+    <h1>Privacy Policy</h1>
+    <p>How we collect, use, and protect your information.</p>
+</section>
+
+<div class="container">
+    <p><em>Last updated: June 1, 2026</em></p>
+    <h2>1. Information We Collect</h2>
+    <p>We collect information you provide directly, such as your name, email address, and phone number when you fill out our contact form or sign up for our newsletter. We also automatically collect certain technical information, including IP address, browser type, and pages visited.</p>
+    <h2>2. How We Use Your Information</h2>
+    <p>We use the information we collect to respond to your inquiries, send marketing communications (with your consent), improve our website and services, and comply with legal obligations.</p>
+    <h2>3. Data Sharing</h2>
+    <p>We do not sell your personal information. We may share data with trusted third-party service providers subject to confidentiality agreements.</p>
+    <h2>4. Cookies</h2>
+    <p>We use cookies to enhance your browsing experience. You can control cookie preferences through your browser settings.</p>
+    <h2>5. Data Security</h2>
+    <p>We implement industry-standard security measures to protect your data from unauthorized access, alteration, or disclosure.</p>
+    <h2>6. Your Rights</h2>
+    <p>You have the right to access, correct, or delete your personal data. Contact us at privacy@samplesite.com.</p>
+</div>
+
+<section id="terms" class="page-header">
+    <h1>Terms of Service</h1>
+    <p>The terms governing your use of our website and services.</p>
+</section>
+
+<div class="container">
+    <p><em>Last updated: June 1, 2026</em></p>
+    <h2>1. Acceptance of Terms</h2>
+    <p>By accessing or using SampleSite, you agree to be bound by these Terms of Service.</p>
+    <h2>2. Services</h2>
+    <p>We provide web development, design, and digital marketing services as described on our website.</p>
+    <h2>3. Intellectual Property</h2>
+    <p>All content on this website is the property of SampleSite unless otherwise noted.</p>
+    <h2>4. User Obligations</h2>
+    <p>You agree not to use our website for any unlawful purpose, attempt unauthorized access, or submit false information.</p>
+    <h2>5. Limitation of Liability</h2>
+    <p>SampleSite shall not be liable for any indirect, incidental, or consequential damages.</p>
+    <h2>6. Changes to Terms</h2>
+    <p>We may update these terms at any time. Continued use after changes constitutes acceptance.</p>
+</div>
+
+<section id="sitemap" class="page-header">
+    <h1>Sitemap</h1>
+    <p>A complete list of all sections on this site.</p>
+</section>
+
+<div class="container">
+    <div class="card-grid">
+        <div class="card"><h3>Main Pages</h3><ul><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div class="card"><h3>Company</h3><ul><li><a href="#team">Our Team</a></li><li><a href="#careers">Careers</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#blog">Blog</a></li></ul></div>
+        <div class="card"><h3>Support</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms of Service</a></li><li><a href="#sitemap">Sitemap</a></li></ul></div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2026 SampleSite. All rights reserved. | <a href="#privacy">Privacy</a> | <a href="#terms">Terms</a> | <a href="#sitemap">Sitemap</a></p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var toggle = document.querySelector('.menu-toggle');
+    var menu = document.querySelector('nav ul');
+    if (toggle && menu) {
+        toggle.addEventListener('click', function() {
+            menu.classList.toggle('show');
+        });
+    }
+});
+</script>
+</body>
+</html>
